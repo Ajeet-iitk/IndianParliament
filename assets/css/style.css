@@ -2953,3 +2953,25 @@ html[data-emergency="true"] .bg-marble { opacity: .6; }
   .bg-marble, .bg-ribbon, .bg-beams, .bg-chakra, .bg-motes i, .bg-colonnade i, .grain { animation: none !important; }
   .bg-motes { display: none; }
 }
+
+/* ---- Scroll-performance fix for the living background ----
+   No scroll/pointer-driven updates, no blend modes, no per-frame grain repaint:
+   every layer animates with transform/opacity only on its own GPU layer. */
+.scene { contain: strict; transform: translateZ(0); height: 100lvh; }
+.scene > * { transform: translateZ(0); backface-visibility: hidden; }
+.bg-marble { mix-blend-mode: normal; opacity: .22; transform: translateZ(0); animation: none; }
+.bg-ribbon { mix-blend-mode: normal; filter: none; opacity: .16;
+  background-size: 100% 100%; }
+.bg-ribbon-1 { background: radial-gradient(ellipse at 50% 50%, rgba(255,153,51,.5), rgba(31,157,85,.25) 55%, transparent 72%); }
+.bg-ribbon-2 { background: radial-gradient(ellipse at 50% 50%, rgba(31,157,85,.45), rgba(91,141,239,.2) 55%, transparent 72%); }
+.bg-beams { mix-blend-mode: normal; opacity: .35; }
+.bg-chakra-a { transform: translateZ(0); }
+.bg-chakra-b { transform: translateZ(0); }
+.bg-colonnade { transform: none; }
+.grain { animation: none; will-change: auto; }
+[data-theme="day"] .bg-marble { mix-blend-mode: normal; opacity: .18; }
+[data-theme="day"] .bg-ribbon { mix-blend-mode: normal; opacity: .12; }
+[data-theme="day"] .bg-beams { mix-blend-mode: normal; }
+html[data-emergency="true"] .bg-ribbon-1 { background: radial-gradient(ellipse at 50% 50%, rgba(255,40,40,.5), rgba(120,0,0,.25) 55%, transparent 72%); }
+html[data-emergency="true"] .bg-ribbon-2 { background: radial-gradient(ellipse at 50% 50%, rgba(150,0,0,.45), rgba(255,90,54,.2) 55%, transparent 72%); }
+@media (max-width: 760px) { .bg-beams, .bg-marble { display: none; } }
