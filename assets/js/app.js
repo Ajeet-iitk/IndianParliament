@@ -11,6 +11,7 @@
   const Audio = typeof SansadAudio !== "undefined" ? SansadAudio : null;
   const Roaches = typeof SansadRoaches !== "undefined" ? SansadRoaches : null;
   const Speaker = typeof SansadSpeaker !== "undefined" ? SansadSpeaker : null;
+  const House = typeof SansadHouse !== "undefined" ? SansadHouse : null;
   const Redline = typeof SansadRedline !== "undefined" ? SansadRedline : null;
   const STORE_KEY = "sansad.progress.v1";
   const LANG_KEY = "sansad.lang.v1";
@@ -1793,6 +1794,7 @@
       Redline.setT(t);
       Redline.init();
     }
+    if (House) House.init();
 
     if (Audio) {
       Audio.configure(audioPrefs);
